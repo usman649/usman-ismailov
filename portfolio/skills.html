@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usman - Skills</title>
+    <link rel="icon" type="image/png" href="/media_image/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    boxShadow: {
+                        'neu-outer': '20px 20px 60px #d1d9e6, -20px -20px 60px #ffffff',
+                        'neu-outer-sm': '10px 10px 30px #d1d9e6, -10px -10px 30px #ffffff',
+                        'neu-inner': 'inset 6px 6px 12px #e0e6ed, inset -6px -6px 12px #ffffff',
+                        'neu-button': '5px 5px 15px #d1d9e6, -5px -5px 15px #ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-closed .nav-text, .sidebar-closed .profile-info { display: none; }
+        .sidebar-closed { width: 100px !important; }
+        .main-content-expanded { margin-left: 100px !important; }
+
+        .active-pill {
+            background-color: white !important;
+            box-shadow: 5px 5px 15px #d1d9e6, -5px -5px 15px #ffffff !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+
+        .skill-tag:hover { box-shadow: inset 4px 4px 8px #d1d9e6, inset -4px -4px 8px #ffffff !important; }
+    </style>
+</head>
+<body class="bg-[#F0F2F5] min-h-screen flex font-sans overflow-x-hidden">
+
+    <aside id="sidebar" class="w-64 bg-[#F0F2F5] p-6 flex flex-col justify-between h-screen fixed top-0 left-0 z-20 border-r border-gray-200/50 sidebar-transition">
+        <div>
+            <div class="flex items-center gap-3 mb-12 mt-2 px-2">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-neu-button border border-white/50 shrink-0">
+                    <i data-lucide="code-2" class="w-6 h-6 text-gray-400"></i>
+                </div>
+                <div class="profile-info">
+                    <h2 class="font-extrabold text-gray-900 text-[15px]">Usman</h2>
+                    <p class="text-[10px] text-gray-400 font-medium uppercase tracking-tighter">Software Engineer</p>
+                </div>
+            </div>
+
+            <nav class="space-y-4">
+                <a href="index.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="home" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Home</span>
+                </a>
+                <a href="about.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="user" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">About</span>
+                </a>
+                <a href="projects.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="folder-kanban" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Projects</span>
+                </a>
+                <a href="skills.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] active-pill sidebar-transition">
+                    <i data-lucide="layers" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Skills</span>
+                </a>
+                <a href="contact.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="mail" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Contact</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pb-4">
+            <a href="Usman Ismailov.pdf" download="Usman_Ismailov_CV.pdf" class="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-2xl bg-white shadow-neu-button text-gray-500 font-bold text-[10px] hover:text-black border border-white transition-all">
+                <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                <span class="nav-text uppercase tracking-widest uppercase">Download CV</span>
+            </a>
+        </div>
+    </aside>
+
+    <main id="mainContent" class="ml-64 flex-1 p-16 sidebar-transition">
+
+        <button onclick="toggleSidebar()" id="toggleBtn" class="fixed left-[236px] top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-neu-outer-sm flex items-center justify-center text-gray-400 hover:text-black border border-white z-30 transition-all sidebar-transition">
+            <i id="toggleIcon" data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <header class="mb-10">
+            <p class="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">Expertise</p>
+            <h1 class="text-4xl font-extrabold text-[#111827]">Technical Skills</h1>
+        </header>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-6">
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-blue-50">
+                <i data-lucide="terminal" class="w-7 h-7 text-blue-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">Languages</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-5 py-2.5 bg-white shadow-neu-button rounded-xl text-xs font-bold text-gray-600 border border-blue-100/50">Python</span>
+            <span class="px-5 py-2.5 bg-white shadow-neu-button rounded-xl text-xs font-bold text-gray-600 border border-white">Mathematics</span>
+        </div>
+    </div>
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-green-50">
+                <i data-lucide="layers" class="w-7 h-7 text-green-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">Frameworks</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-green-100/50">Django</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Django REST</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">FastAPI</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Celery</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Redis</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">SimpleJWT</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Aiogram</span>
+        </div>
+    </div>
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-cyan-50">
+                <i data-lucide="database" class="w-7 h-7 text-cyan-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">Databases</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-5 py-2.5 bg-white shadow-neu-button rounded-xl text-xs font-bold text-gray-600 border border-cyan-100/50">PostgreSQL</span>
+            <span class="px-5 py-2.5 bg-white shadow-neu-button rounded-xl text-xs font-bold text-gray-600 border border-white">Redis</span>
+        </div>
+    </div>
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-orange-50">
+                <i data-lucide="wrench" class="w-7 h-7 text-orange-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">Dev Tools</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-orange-100/50">REST APIs</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Swagger</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">GitHub</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Postman</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Nginx</span>
+        </div>
+    </div>
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-indigo-50">
+                <i data-lucide="server" class="w-7 h-7 text-indigo-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">DevOps</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-indigo-100/50">Docker</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">Server & Deploy</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">DNS Config</span>
+        </div>
+    </div>
+
+    <div class="bg-[#F0F2F5] rounded-[45px] shadow-neu-outer p-10 border border-white/60 hover:-translate-y-2 transition-all duration-300 group">
+        <div class="flex items-center gap-5 mb-8">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow-neu-button flex items-center justify-center group-hover:shadow-neu-inner transition-all border border-purple-50">
+                <i data-lucide="component" class="w-7 h-7 text-purple-500"></i>
+            </div>
+            <h3 class="font-bold text-[#2D3748] text-xl">Architecture</h3>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mb-6">
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-purple-100/50">OOP</span>
+            <span class="px-4 py-2 bg-white shadow-neu-button rounded-xl text-[11px] font-bold text-gray-600 border border-white">System Design</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-gray-200/50">
+            <div class="text-center">
+                <p class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">Projects</p>
+                <p class="text-xl font-black text-gray-800">7+</p>
+            </div>
+            <div class="text-center border-l border-gray-100">
+                <p class="text-[10px] font-bold text-purple-400 uppercase tracking-widest">APIs</p>
+                <p class="text-xl font-black text-gray-800">20+</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const toggleIcon = document.getElementById('toggleIcon');
+            const toggleBtn = document.getElementById('toggleBtn');
+
+            sidebar.classList.toggle('sidebar-closed');
+            mainContent.classList.toggle('main-content-expanded');
+
+            const isClosed = sidebar.classList.contains('sidebar-closed');
+            toggleIcon.setAttribute('data-lucide', isClosed ? 'chevron-right' : 'chevron-left');
+            toggleBtn.style.left = isClosed ? '72px' : '236px';
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usman - Home </title>
+    <link rel="icon" type="image/png" href="/media_image/logo.png/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    boxShadow: {
+                        'neu-outer': '20px 20px 60px #d1d9e6, -20px -20px 60px #ffffff',
+                        'neu-outer-sm': '10px 10px 30px #d1d9e6, -10px -10px 30px #ffffff',
+                        'neu-inner': 'inset 6px 6px 12px #e0e6ed, inset -6px -6px 12px #ffffff',
+                        'neu-button': '5px 5px 15px #d1d9e6, -5px -5px 15px #ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sidebar-closed .nav-text, .sidebar-closed .profile-info { display: none; }
+        .sidebar-closed { width: 100px !important; }
+        .main-content-expanded { margin-left: 100px !important; }
+
+        .active-pill {
+            background-color: white !important;
+            box-shadow: 5px 5px 15px #d1d9e6, -5px -5px 15px #ffffff !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+        }
+
+        .tech-pill {
+            @apply px-4 py-1.5 bg-white shadow-neu-button rounded-full text-[11px] text-gray-500 border border-white/50 font-medium transition-all hover:shadow-neu-inner;
+        }
+
+        .info-card {
+            @apply bg-white p-4 rounded-2xl shadow-neu-button border border-white/50 flex items-center gap-3 transition-all hover:shadow-neu-inner;
+        }
+
+        .nav-pill-bottom {
+            @apply px-6 py-3 bg-white shadow-neu-button rounded-full text-[12px] font-semibold text-gray-500 border border-white/50 hover:text-black transition-all;
+        }
+        .tech-pill {
+        /* Shaffof oq fon */
+        background: rgba(255, 255, 255, 0.4);
+
+        /* Orqa fonni xiralashtirish (Asosiy effekt) */
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+
+        /* Yumaloq shakl */
+        border-radius: 9999px;
+
+        /* Ingichka shaffof hoshiya (Shisha cheti kabi) */
+        border: 1px solid rgba(255, 255, 255, 0.6);
+
+        /* Matn sozlamalari */
+        padding: 6px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4b5563; /* To'qroq kulrang matn yaxshi o'qiladi */
+
+        /* Yumshoq soya */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+        transition: all 0.3s ease;
+        cursor: default;
+    }
+
+    .tech-pill:hover {
+        background: rgba(255, 255, 255, 0.6);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    </style>
+</head>
+<body class="bg-[#F0F2F5] min-h-screen font-sans text-gray-800 flex overflow-hidden">
+
+    <aside id="sidebar" class="w-64 bg-[#F0F2F5] p-6 flex flex-col justify-between h-screen fixed top-0 left-0 z-20 border-r border-gray-200/50 sidebar-transition">
+        <div>
+            <div class="flex items-center gap-3 mb-12 mt-2 px-2">
+                <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-neu-button border border-white/50 shrink-0">
+                    <i data-lucide="code-2" class="w-6 h-6 text-gray-400"></i>
+                </div>
+                <div class="profile-info">
+                    <h2 class="font-extrabold text-gray-900 text-[15px]">Usman</h2>
+                    <p class="text-[10px] text-gray-400 font-medium uppercase tracking-tighter">Software Engineer</p>
+                </div>
+            </div>
+
+            <nav class="space-y-4">
+                <a href="index.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] active-pill sidebar-transition">
+                    <i data-lucide="home" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Home</span>
+                </a>
+                <a href="about.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="user" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">About</span>
+                </a>
+                <a href="projects.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="folder-kanban" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Projects</span>
+                </a>
+                <a href="skills.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="layers" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Skills</span>
+                </a>
+                <a href="contact.html" class="flex items-center gap-4 px-5 py-4 rounded-[24px] text-gray-400 hover:text-black sidebar-transition">
+                    <i data-lucide="mail" class="w-5 h-5 shrink-0"></i>
+                    <span class="nav-text text-sm">Contact</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pb-4">
+            <a href="Usman Ismailov.pdf" download="Usman_Ismailov_CV.pdf" class="w-full flex items-center justify-center gap-3 px-4 py-4 rounded-2xl bg-white shadow-neu-button text-gray-500 font-bold text-[10px] hover:text-black border border-white transition-all">
+                <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                <span class="nav-text uppercase tracking-widest">Download CV</span>
+            </a>
+        </div>
+    </aside>
+
+    <main id="mainContent" class="ml-64 flex-1 p-8 flex flex-col items-center justify-center relative sidebar-transition">
+
+        <button onclick="toggleSidebar()" id="toggleBtn" class="fixed left-[236px] top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-neu-outer-sm flex items-center justify-center text-gray-400 hover:text-black border border-white z-30 transition-all sidebar-transition">
+            <i id="toggleIcon" data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+
+        <div class="max-w-6xl w-full bg-[#F0F2F5] rounded-[60px] shadow-neu-outer p-5 flex relative border border-white/60 items-center">
+
+            <div class="w-1/2 pr-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-white shadow-neu-inner rounded-full border border-white/50 mb-8">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span class="text-green-600 text-[10px] font-black uppercase tracking-widest">Available for work</span>
+                </div>
+
+                <h1 class="leading-[0.85] mb-8">
+                    <span class="block text-gray-300 text-7xl font-light tracking-tight">Creative</span>
+                    <span class="block text-[#111827] text-8xl font-black tracking-tighter mt-2">Software <br> Engineer</span>
+                </h1>
+
+                <p class="text-gray-400 text-lg mb-10 max-w-md font-medium leading-relaxed">
+                    Crafting elegant backend systems with clean architecture, scalable APIs, and modern DevOps practices.
+                </p>
+
+                <div class="flex items-center gap-6 mb-12">
+                    <a href="projects.html" class="px-10 py-4 bg-white shadow-neu-button rounded-2xl font-bold text-gray-800 flex items-center gap-3 border border-white/50 hover:shadow-neu-inner transition-all">
+                        View Projects <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="contact.html" class="px-10 py-4 bg-white/50 shadow-neu-outer-sm rounded-2xl font-bold text-gray-500 hover:text-black transition-all">
+                        Contact Me
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">Django</span>
+                    <span class="tech-pill">FastAPI</span>
+                    <span class="tech-pill">PostgreSQL</span>
+                    <span class="tech-pill">Redis</span>
+                    <span class="tech-pill">Linux</span>
+                </div>
+            </div>
+
+            <div class="w-1/2 flex flex-col items-end">
+                <div class="w-[480px] bg-white/30 backdrop-blur-sm rounded-[40px] p-10 border border-white/40 shadow-neu-inner relative">
+
+                    <div class="w-full bg-[#282c34] rounded-3xl p-6 shadow-2xl border border-white/10 mb-10 overflow-hidden">
+                        <div class="flex gap-2 mb-4">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+                        </div>
+                        <code class="text-[13px] font-mono leading-relaxed block">
+                            <span class="text-[#c678dd]">class</span> <span class="text-[#e5c07b]">Engineer</span>:<br>
+                            &nbsp;&nbsp;name = <span class="text-[#98c379]">name:"Usman"</span><br>
+                            &nbsp;&nbsp;name = <span class="text-[#98c379]">stack:["Django", "FastAPI"]</span><br>
+                            &nbsp;&nbsp;name = <span class="text-[#98c379]">status:"Available"</span><br>
+
+                        </code>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-y-10 gap-x-4 mb-10 px-2">
+                        <div class="flex flex-col gap-2">
+                            <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-neu-inner border border-white/50">
+                                <i data-lucide="code-2" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[16px] font-black text-gray-800 leading-none">7+</p>
+                                <p class="text-[11px] text-gray-400 font-bold">Projects</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-neu-inner border border-white/50">
+                                <i data-lucide="layout-grid" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[16px] font-black text-gray-800 leading-none">20+</p>
+                                <p class="text-[11px] text-gray-400 font-bold">APIs Built</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-neu-inner border border-white/50">
+                                <i data-lucide="database" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[16px] font-black text-gray-800 leading-none">PG/Redis</p>
+                                <p class="text-[11px] text-gray-400 font-bold">Databases</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <div class="w-11 h-11 bg-white rounded-xl flex items-center justify-center shadow-neu-inner border border-white/50">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-gray-400"></i>
+                            </div>
+                            <div>
+                                <p class="text-[16px] font-black text-gray-800 leading-none">JWT/OAuth</p>
+                                <p class="text-[11px] text-gray-400 font-bold">Auth</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" class="w-full py-4 bg-white shadow-neu-button rounded-2xl flex items-center justify-center gap-3 text-gray-600 font-bold text-[13px] hover:shadow-neu-inner transition-all border border-white/50">
+                        <i data-lucide="send" class="w-4 h-4"></i> Let's Connect
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 flex flex-wrap justify-center gap-4">
+            <a href="about.html" class="nav-pill-bottom flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4"></i> About Me
+            </a>
+            <a href="projects.html" class="nav-pill-bottom flex items-center gap-2">
+                <i data-lucide="folder" class="w-4 h-4"></i> Projects
+            </a>
+            <a href="skills.html" class="nav-pill-bottom flex items-center gap-2">
+                <i data-lucide="code-2" class="w-4 h-4"></i> Skills
+            </a>
+            <a href="contact.html" class="nav-pill-bottom flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i> Contact
+            </a>
+        </div>
+
+        <div class="fixed bottom-8 right-8">
+            <a href="mailto:usman20060623@gmail.com">
+                <button class="bg-[#1e2229] text-white px-6 py-4 rounded-3xl flex items-center gap-3 shadow-2xl hover:scale-105 transition-all">
+                    <i data-lucide="headset" class="w-5 h-5"></i>
+                    <span class="text-xs font-bold uppercase tracking-widest">Talk with Us</span>
+                </button>
+            </a>
+        </div>
+    </main>
+    <script>
+        lucide.createIcons();
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const toggleIcon = document.getElementById('toggleIcon');
+            const toggleBtn = document.getElementById('toggleBtn');
+
+            sidebar.classList.toggle('sidebar-closed');
+            mainContent.classList.toggle('main-content-expanded');
+
+            const isClosed = sidebar.classList.contains('sidebar-closed');
+            toggleIcon.setAttribute('data-lucide', isClosed ? 'chevron-right' : 'chevron-left');
+
+            // Tugmani sidebar bilan birga siljitish
+            toggleBtn.style.left = isClosed ? '72px' : '236px';
+
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
